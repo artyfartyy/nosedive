@@ -1,4 +1,4 @@
-import json, os
+import json, os, time
 Obama = True
 def createUser():
     err = False
@@ -25,16 +25,17 @@ def login():
         with open(f"users/{user}.json", "r") as maslow:
             if password == json.load(maslow)["password"]:
                 print("login success!")
-                Obama = False
-                with open("isloggedin.json", "w") as schweinefleisch:
-                    aaa = {"isloggedin": True, "loggedinuser": user}
+                
+                with open("session.json", "w") as schweinefleisch:
+                    aaa = {"isloggedin": True, "loggedinuser": user, "password": password}
                     json.dump(aaa, schweinefleisch, indent=3)
-
+                
+                Obama = False
             else:
-                print("bruh something went wrong")
+                print("error: wrong password")
 
     else:
-        print("bruh something else went wrong")
+        print("error: user does not exist")
 
 
 
@@ -54,45 +55,70 @@ def userPathCheck():
             print("error creating the path")
 
 def checklogin():
-    pass
+    with open("session.json", "r") as x:
+        cookie = json.load(x)
+        
+        if cookie["isloggedin"] == True:
+            userfile = f"users/{cookie['loggedinuser']}.json"
+            with open(userfile, "r") as a:
+                userdata = json.load(a)
+                #users = os.listdir("users")
 
-def 
-def randomcheck():
-    import time, random
-    print("checking...")
-    for i in range(random.randint(3, 69)):
-        time.sleep(1)
-        print(".")
-    a = random.randint(1, 5)
-    if a == 4:
-        setfree()
-    else:
-        detain()
+            #if userfile in users: # pseudocybersikkerhed
+            if cookie["password"] == userdata["password"]:
+                    return True #, userdata["username"] 
 
-def tsa(name):
-    name.lower()
-    keywords = ["abd", "moh", "lla", "sal"]
-    for word in keywords:
-        if word in name:
-            randomcheck()
+
+                
+            else: return False
+        else: return False
+        """
+        print(cookie["isloggedin"])
+        print(cookie["loggedinuser"])
+        """
+#def
 
 if __name__ == "__main__":
-    while True:
         userPathCheck()
-        hello = input("""
-        (1) CREATE USER
-        (2) LOGIN
-        (3) EXIT
-        \n""")
-        if hello == "1":
-            createUser()
-        elif hello == "2":
-            login()
-        elif hello == "3":
-            print("Come back later.")
-            break
+    
+        if checklogin():
+            hello = input(f"""
+            Welcome back, citizen.
+
+            (1) Rate other users
+            (2) View own profile
+            (3) Quit
+            \n""")
+
         else:
-            print("Bro, you had ONE JOB!")
+            with open("introcookie.json", "r") as abc:
+                beenherebefore = json.load(abc)["beenherebefore"]
+
+            if beenherebefore == False:
+                print("")
+                time.sleep(1)
+                print("""welcome to NOSEDIVE""")
+                time.sleep(2)
+                print("""\nan algorithm which shall relieve World State of any and all deception and fraud.""")
+                time.sleep(3)
+                print("")
+                with open("introcookie.json", "w") as cba:
+                    json.dump({"beenherebefore": True}, cba, indent=3)
+
+            hello = input("""
+            (1) CREATE USER
+            (2) LOGIN
+            (3) EXIT
+            \n""")
+            if hello == "1":
+                createUser()
+            elif hello == "2":
+                login()
+            elif hello == "3":
+                print("Come back later.")
+                
+            else:
+                print("Bro, you had ONE JOB!")
 
 
 
