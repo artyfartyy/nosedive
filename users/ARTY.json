@@ -2,5 +2,7 @@
    "id": 1,
    "username": "ARTY",
    "password": "rindfleisch",
-   "isadmin": false
+   "rating": 4.444444444444445,
+   "ratings": 2,
+   "isadmin": true
 }
